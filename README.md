@@ -1,6 +1,8 @@
 # Tic Tac Boom 💣
 
-**Built in two prompts. Where would you take it next?**
+**[▶ Play now](https://andmangames.github.io/tic-tac-boom/)** · Free in your browser. No install or account needed.
+
+The original game was built in two prompts. Where would you take it next?
 
 [![Game checks on main](https://github.com/AndManGames/tic-tac-boom/actions/workflows/game.yml/badge.svg?branch=main)](https://github.com/AndManGames/tic-tac-boom/actions/workflows/game.yml) · [Good first issues](https://github.com/AndManGames/tic-tac-boom/labels/good%20first%20issue) · [Help wanted](https://github.com/AndManGames/tic-tac-boom/labels/help%20wanted)
 

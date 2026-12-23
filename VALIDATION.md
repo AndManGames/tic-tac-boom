@@ -1,16 +1,22 @@
 # Validation and balance report
 
+## Public release v1.0.0
+
+- [Release PR #15](https://github.com/AndManGames/tic-tac-boom/pull/15) was blocked pending the required **Verify game** check. After merge, [the Pages workflow](https://github.com/AndManGames/tic-tac-boom/actions/runs/51444336465) built the annotated tag at `540045d`. All 15 public files matched the rehearsed package byte for byte, including the licenses and social image.
+- Fresh Chromium profiles on the [public site](https://andmangames.github.io/tic-tac-boom/) verified the tutorial's first point, an AI reply and a challenge link opened with the same hand in a second profile. A 390×844 emulated touch profile exercised reduced motion, an active Web Audio context after a tap, Daily Boom, hidden local hands and rematch. The share sheet was stubbed to capture the real URL, not to send a message.
+- Still to verify: physical phone browsers, native sharing between devices and rollback when a previous stable version exists.
+
 ## Daily Boom, friend challenges and sharing
 
 - Local Node 24: `npm run check` passed including **46 tests**, strict build, an unchanged 2,400-match simulation report, production Chromium and audio checks. `challenge.test.ts` exercises version and date parsing, starter and difficulty combinations, seed extremes, timeout reproducibility and score messages.
 - `challenge-check.js` loads the production build at `/tic-tac-boom/`. A fixed UTC date and real actions replay a 3–2 win on turn 15. It verifies the first hand, retry, win target, best after reload, day change, invalid link, removal of query parameters, re-opened friend deal and the sharing fallbacks. `browser.js` also checks that local play shares no challenge and a Hard game generates a Hard link. Share sheet and clipboard calls use test doubles, not real recipients or an OS-level device test.
-- Checked the mobile menu and challenge screens at 320×568, 390×844, 568×320 and desktop sizes. Inspected the link image and sampled the vertical video at the opening, scoring and final frames. No public site, real-device sharing, social crawler, trademark clearance or player-retention results are implied.
+- Checked the mobile menu and challenge screens at 320×568, 390×844, 568×320 and desktop sizes. Inspected the link image and sampled the vertical video at the opening, scoring and final frames. These local checks do not establish real-device sharing, social crawler behavior, trademark clearance or player retention.
 
 ## Contribution tooling verification
 
 - Local Windows, Node 24.22.2: `npm run check` passed including formatting, **41 tests**, strict TypeScript, production build, a full balance comparison and Chromium gameplay and audio checks. The archived original passed its 29 tests, build and browser checks. Both runs of `node sim.ts` produced the same 2,400-match report as the committed `simulation.json`.
 - In a separate clean `npm ci` copy, `npm run create:card -- quick-thaw` produced a working draft. Duplicate and parent-directory names were rejected. Registering the sample as card 13 passed 43 tests, build and production browser checks. The balance check correctly failed against the original baseline: starter wins changed from 55.25% to 55.92%, combos from 174 to 169. This is a regression-gate exercise, not evidence that the extra card improves or worsens fairness. The sample was not added to the shipped roster.
-- Hosted GitHub Actions, branch rules, Pages and rollback require separate verification in the target repository. The following sections describe the original build.
+The following sections describe the original build.
 
 ## Post-playtest polish verification
 
