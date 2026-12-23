@@ -6,7 +6,12 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build --base=./",
     "preview": "vite preview",
-    "test": "node --test tests.ts",
+    "test": "node --test tests.ts \"cards/**/*.test.ts\"",
+    "create:card": "node scripts/create-card.js",
+    "format:check": "prettier --check \"**/*.{ts,js,css,html}\"",
+    "balance:check": "node scripts/balance.js",
+    "balance:update": "node scripts/balance.js --update",
+    "check": "npm run format:check && npm test && npm run build && npm run balance:check && npm run browser",
     "sim": "node sim.ts",
     "browser": "node browser.js && node music-check.js"
   },
