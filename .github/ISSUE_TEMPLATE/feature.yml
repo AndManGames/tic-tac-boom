@@ -1,0 +1,21 @@
+name: Feature or balance proposal
+description: Suggest a change to the player or contributor experience.
+title: '[Idea] '
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Who is affected and what is happening today?
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What is the smallest change worth trying?
+    validations:
+      required: true
+  - type: textarea
+    id: evaluation
+    attributes:
+      label: How would we know it helped?
+      description: Include risks, tradeoffs, or evidence from playtests.

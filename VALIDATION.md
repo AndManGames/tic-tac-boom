@@ -1,5 +1,11 @@
 # Validation and balance report
 
+## Contribution tooling verification
+
+- Local Windows, Node 24.22.2: `npm run check` passed including formatting, **41 tests**, strict TypeScript, production build, a full balance comparison and Chromium gameplay and audio checks. The archived original passed its 29 tests, build and browser checks. Both runs of `node sim.ts` produced the same 2,400-match report as the committed `simulation.json`.
+- In a separate clean `npm ci` copy, `npm run create:card -- quick-thaw` produced a working draft. Duplicate and parent-directory names were rejected. Registering the sample as card 13 passed 43 tests, build and production browser checks. The balance check correctly failed against the original baseline: starter wins changed from 55.25% to 55.92%, combos from 174 to 169. This is a regression-gate exercise, not evidence that the extra card improves or worsens fairness. The sample was not added to the shipped roster.
+- Hosted GitHub Actions, branch rules, Pages and rollback require separate verification in the target repository. The following sections describe the original build.
+
 ## Post-playtest polish verification
 
 - `npm test`: **29/29**. Added checks for the 12 engine-driven Codex examples, invalid and partial targets, last-space recovery and a timeout winning on the first Double Strike placement. `node sim.ts` reproduced the previous 2,400-game report byte for byte; the rules and AI are unchanged.

@@ -1,0 +1,25 @@
+name: Card proposal
+description: Pitch a new ability. No code needed.
+title: '[Card] '
+body:
+  - type: textarea
+    id: rule
+    attributes:
+      label: Explain the card in one sentence
+      placeholder: Thaw one frozen tile so you can place on it immediately.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Show a turn before and after the card
+      description: What can you target? Can shields block it? What if only one free tile remains?
+    validations:
+      required: true
+  - type: textarea
+    id: counterplay
+    attributes:
+      label: How can an opponent play around it?
+      description: Suggest a phase, rarity and interaction with an existing card.
+    validations:
+      required: true
