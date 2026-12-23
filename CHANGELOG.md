@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## v1.0.0 — 2026-12-23
+
+First public release. Play against three AI levels, pass one device between two players or try all twelve abilities in the Card Codex. Score three points to win as the board grows from 3×3 to 7×7.
 
 - Added Daily Boom, repeatable friend challenges and result sharing with native, clipboard and manual fallbacks. AI choices in solo games are now seeded independently of the card draws and visuals.
 - Added a social preview image, vertical gameplay clip and a local media capture command.

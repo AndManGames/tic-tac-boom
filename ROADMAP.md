@@ -10,12 +10,13 @@ Priorities, not release promises. The stable game should stay playable without a
 - [x] Add the MIT code license, separate branding terms and both original prompts.
 - [x] Verify CI, preview downloads and release packaging without publishing.
 - [x] Review the [naming search](docs/name-check.md) and retain **Tic Tac Boom** by owner decision.
-- [ ] Review asset rights and enforce [GitHub safeguards](docs/releasing.md) as soon as the plan permits.
-- [ ] Run [five first-time playtests](docs/playtest.md) including real phone browsers. Resolve recurring blockers before promotion.
+- [x] Make the repository public with owner approval, protect `main` and the release tags, and enable private security reports.
 
 ## At launch
 
-- [ ] With owner approval, make the repository public, confirm branch protection, then enable Pages. Verify deployment and rollback separately.
+- [ ] Deploy the first release to Pages and test the public URL.
+- [ ] Run [five first-time playtests](docs/playtest.md) including real phone browsers. Resolve recurring blockers before promotion.
+- [ ] Rehearse a rollback when a previous stable version exists.
 
 ## First experiments
 
