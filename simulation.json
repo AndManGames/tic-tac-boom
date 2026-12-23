@@ -1,0 +1,117 @@
+{
+  "completed": 2400,
+  "invalid": 0,
+  "stalls": 0,
+  "resets": 0,
+  "turns": {
+    "mean": 18.969583333333333,
+    "median": 19,
+    "p95": 23,
+    "max": 29
+  },
+  "estimatedSeconds": {
+    "mean": 100.21243749999935,
+    "median": 100.40000000000003,
+    "p95": 122.90000000000005,
+    "max": 156.00000000000003
+  },
+  "firstWinRate": 0.5525,
+  "firstWinsByPair": [
+    229,
+    245,
+    219,
+    207,
+    225,
+    201
+  ],
+  "wins": {
+    "0 vs 0": [
+      199,
+      201
+    ],
+    "1 vs 1": [
+      197,
+      203
+    ],
+    "2 vs 2": [
+      187,
+      213
+    ],
+    "0 vs 1": [
+      15,
+      385
+    ],
+    "1 vs 2": [
+      151,
+      249
+    ],
+    "0 vs 2": [
+      7,
+      393
+    ]
+  },
+  "phases": [
+    0,
+    641,
+    1759
+  ],
+  "rush": 0,
+  "combos": 174,
+  "total": 11383,
+  "scores": {
+    "2:3": 1827,
+    "1:3": 520,
+    "0:3": 50,
+    "2:4": 3
+  },
+  "cards": {
+    "Boom": {
+      "draws": 9828,
+      "plays": 7822
+    },
+    "Shield": {
+      "draws": 7122,
+      "plays": 4387
+    },
+    "Swap": {
+      "draws": 4520,
+      "plays": 2456
+    },
+    "Freeze": {
+      "draws": 6825,
+      "plays": 4817
+    },
+    "Expand": {
+      "draws": 5378,
+      "plays": 3371
+    },
+    "Earthquake": {
+      "draws": 2579,
+      "plays": 1609
+    },
+    "Magnet": {
+      "draws": 8372,
+      "plays": 7207
+    },
+    "Rotate": {
+      "draws": 3101,
+      "plays": 2062
+    },
+    "Ghost": {
+      "draws": 3297,
+      "plays": 2687
+    },
+    "Repair": {
+      "draws": 872,
+      "plays": 122
+    },
+    "Double Strike": {
+      "draws": 456,
+      "plays": 170
+    },
+    "Nuke": {
+      "draws": 232,
+      "plays": 17
+    }
+  }
+}
