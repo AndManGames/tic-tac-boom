@@ -1,6 +1,6 @@
 import { prefs } from "./audio.ts";
-import { deck, emblem } from "./deck.ts";
-import { owner, shield, square } from "./engine.ts";
+import { emblem } from "./deck.ts";
+import { cards, owner, shield, square } from "./engine.ts";
 // Paint over a resolved snapshot. All coordinates are local to the board, including Codex replays.
 export function impact(
   root: HTMLElement,
@@ -13,7 +13,7 @@ export function impact(
   if (prefs.reduced) return;
   const tile = (i: number) =>
     root.querySelector<HTMLElement>(`[data-i="${i}"]`)!;
-  const hue = blocked ? "#ffe170" : deck[c]?.color || "#ffc441";
+  const hue = blocked ? "#ffe170" : cards[c]?.color || "#ffc441";
   function layer(
     el: HTMLElement,
     html: string,
@@ -211,5 +211,12 @@ export function impact(
       for (const k of changed)
         if (before[k] & shield) layer(tile(k), emblem(1), grow);
         else detonate(k);
+      break;
+    default:
+      layer(root, emblem(c), [
+        { scale: 0.1 },
+        { scale: 0.4 },
+        { scale: 0.5, opacity: 0 },
+      ]);
   }
 }

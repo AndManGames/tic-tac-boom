@@ -1,4 +1,5 @@
 import { preview } from "vite";
+import { cards } from "./cards/index.ts";
 import { chromium } from "playwright";
 import { strict as assert } from "node:assert";
 const server = await preview({ preview: { host: "127.0.0.1", port: 4179 } });
@@ -30,8 +31,8 @@ try {
   await shot("menu");
   await action("codex");
   await shot("library");
-  assert.equal(await page.locator("[data-entry]").count(), 12);
-  for (let id = 0; id < 12; id++) {
+  assert.equal(await page.locator("[data-entry]").count(), cards.length);
+  for (const [id] of cards.entries()) {
     await click(`[data-entry="${id}"]`);
     await click(".replay");
     await page.waitForSelector(".sample .impact");

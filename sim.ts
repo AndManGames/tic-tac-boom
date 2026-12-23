@@ -42,7 +42,8 @@ for (let k = 0; k < n; k++) {
     rng = { seed: k * 719 + 1 };
   let sec = 0;
   for (const c of g.hands.flat()) draws[c]++;
-  while (!g.win && g.turn < 150) {
+  let actions = 0;
+  while (!g.win && g.turn < 150 && actions++ < 300) {
     const side = g.p,
       level = pairs[a][side - 1],
       m = choose(view(g, side), level, () => random(rng));
@@ -105,11 +106,16 @@ console.log(
       total,
       scores,
       cards: Object.fromEntries(
-        cards.map(([name], i) => [name, { draws: draws[i], plays: usage[i] }]),
+        cards.map(({ name }, i) => [
+          name,
+          { draws: draws[i], plays: usage[i] },
+        ]),
       ),
     },
     null,
     2,
   ),
 );
+assert.equal(invalid, 0, "Illegal action or board state");
+assert.equal(stalls, 0, "Match exceeded the turn or action limit");
 assert.equal(turns.length, n);

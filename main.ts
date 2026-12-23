@@ -23,7 +23,7 @@ import {
   type Move,
   type Side,
 } from "./engine.ts";
-import { deck, emblem, phases, rarity } from "./deck.ts";
+import { emblem, phases, rarity } from "./deck.ts";
 import { codex } from "./codex.ts";
 import { impact } from "./impact.ts";
 import { choose } from "./ai.ts";
@@ -242,7 +242,7 @@ function controls(actor = g.p) {
   const opponent = 3 - g.p;
   $("#reserve").innerHTML =
     mode === 3 && !hide
-      ? `<b class="p${opponent}">${names[opponent]} NEXT</b>${g.hands[opponent].map((id) => `<span>${emblem(id)}${cards[id][0]}</span>`).join("")}`
+      ? `<b class="p${opponent}">${names[opponent]} NEXT</b>${g.hands[opponent].map((id) => `<span>${emblem(id)}${cards[id].name}</span>`).join("")}`
       : "";
   const skip =
     locked ||
@@ -256,7 +256,7 @@ function controls(actor = g.p) {
     ? `<div class="backs">${"<i>⚡</i>".repeat(3)}</div>`
     : g.hands[g.p]
         .map((id, i) => {
-          const [name, desc, r] = cards[id];
+          const { name, summary: desc, rarity: r } = cards[id];
           const unavailable = !targets(g, id).length;
           const state =
             i === drawSlot
@@ -268,7 +268,7 @@ function controls(actor = g.p) {
                   : unavailable
                     ? "No target"
                     : rarity[r];
-          return `<button data-card="${i}" style="--ink:${deck[id].color}" aria-pressed="${selected === i}" class="card r${r} ${selected === i ? "active" : ""} ${drawSlot === i ? "draw" : ""} ${unavailable && !locked ? "dim" : ""} ${tutorial() && stage === 1 && !i ? "hint" : ""}" ${locked || (tutorial() && (stage !== 1 || i !== 0)) ? "disabled" : ""}><div class="illustration">${emblem(id)}</div><small>${state}</small><b>${name}</b><span>${desc}</span></button>`;
+          return `<button data-card="${i}" style="--ink:${cards[id].color}" aria-pressed="${selected === i}" class="card r${r} ${selected === i ? "active" : ""} ${drawSlot === i ? "draw" : ""} ${unavailable && !locked ? "dim" : ""} ${tutorial() && stage === 1 && !i ? "hint" : ""}" ${locked || (tutorial() && (stage !== 1 || i !== 0)) ? "disabled" : ""}><div class="illustration">${emblem(id)}</div><small>${state}</small><b>${name}</b><span>${desc}</span></button>`;
         })
         .join("");
   drawSlot = -1;
@@ -290,31 +290,11 @@ function controls(actor = g.p) {
                   ? "Line up 3 • Card optional"
                   : "Place directly to skip the card");
   if (selected >= 0) {
-    const help = [
-      "Need an enemy",
-      "Need an unshielded ally",
-      "Need both sides",
-      "Need two empty tiles",
-      "No adjacent space",
-      "No safe tile",
-      "Need a piece next to space",
-      "Need an open occupied 2×2",
-      "Need two empty tiles",
-      "No broken tile",
-      "Need two empty tiles",
-      "No pieces",
-    ];
-    text = !valid().length
-      ? help[c]
-      : first >= 0
-        ? c === 2
-          ? "Choose enemy"
-          : "Choose adjacent space"
-        : c === 2
-          ? "Select your piece"
-          : c === 6
-            ? "Select a movable piece"
-            : cards[c][1];
+    const card = cards[c],
+      moves = valid();
+    text = !moves.length
+      ? card.unavailable
+      : (card.steps?.[first < 0 ? 0 : 1] ?? card.summary);
     if (c === 7 && first >= 0) {
       const stopped = square(first).some(
         (i) => owner(g.b[i]) === 3 - g.p && g.b[i] & shield,
@@ -322,7 +302,7 @@ function controls(actor = g.p) {
       text =
         (stopped ? "Break shield instead?" : "Turn clockwise?") +
         btn("cast", "Use", "mini");
-    } else text += c >= 10 && valid().length ? btn("cast", "Use", "mini") : "";
+    } else text += moves[0]?.length === 0 ? btn("cast", "Use", "mini") : "";
     text += btn("cancel", "Cancel", "mini cancel");
   }
   info.innerHTML = `<b class="p${actor}">${names[actor]}</b> ${sudden(g) ? "Sudden death • " : ""}${text}`;
@@ -438,7 +418,7 @@ function execute(m?: Move) {
   notice = denied
     ? "Shield • Denied!"
     : c >= 0
-      ? `${cards[c][0]}${m?.t.length ? " • Activated" : ""}`
+      ? `${cards[c].name}${m?.t.length ? " • Activated" : ""}`
       : !m
         ? "Time up!"
         : "Resolving…";
@@ -578,9 +558,9 @@ function execute(m?: Move) {
   if (c >= 0) impact($("#board"), c, m!.t, old, changed, denied);
   sound(denied ? "deny" : c < 0 ? (p === 1 ? "X" : "O") : c);
   if (c >= 0) {
-    const [name, , r] = cards[c];
+    const { name, rarity: r } = cards[c];
     $("#hand").innerHTML =
-      `<div class="activation r${r}" style="--r:${deck[c].color}">${emblem(c)} ${name}</div>`;
+      `<div class="activation r${r}" style="--r:${cards[c].color}">${emblem(c)} ${name}</div>`;
   }
   if (!denied && (c === 11 || c === 0 || c === 5)) {
     blast(c === 11);
@@ -591,7 +571,7 @@ function execute(m?: Move) {
     burst(
       tile(i),
       c < 0 ? 7 : c === 11 ? 6 : 14,
-      c < 0 ? (p === 1 ? "cyan" : "#ff3388") : deck[c].color,
+      c < 0 ? (p === 1 ? "cyan" : "#ff3388") : cards[c].color,
     );
   }
 

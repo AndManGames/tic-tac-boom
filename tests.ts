@@ -21,10 +21,10 @@ import {
   type Game,
 } from "./engine.ts";
 import { choose, options } from "./ai.ts";
-import { deck, example, emblem } from "./deck.ts";
+import { example, exampleGame, emblem } from "./deck.ts";
 test("all Codex demos use legal moves, match the roster and change the board", () => {
-  a.equal(cards.length, deck.length);
-  a.equal(new Set(deck.map((_, i) => emblem(i))).size, cards.length);
+  a.equal(new Set(cards.map(({ name }) => name)).size, cards.length);
+  a.equal(new Set(cards.map((_, i) => emblem(i))).size, cards.length);
   for (const [id] of cards.entries()) {
     const { before, after } = example(id);
     a.notDeepEqual(before, after);
@@ -287,15 +287,39 @@ test("rotate scores from snapshot and broken tile interrupts line", () => {
   a.equal(g.b[17], 0);
   a.equal(g.b[23], 0);
 });
-test("AI generates all cards, bounded legal actions", () => {
-  for (let c = 0; c < 12; c++) {
-    const g = fixture();
-    g.b[32] = broken;
-    g.hands[1] = [c];
-    const m = options(view(g, 1))[0];
-    a.ok(m);
-    a.ok(act(g, m));
-  }
+for (const [id, card] of cards.entries()) {
+  test(`${card.name}: targets are pure, reproducible and usable by the AI`, () => {
+    a.ok(Number.isSafeInteger(card.weight) && card.weight > 0);
+    const g = exampleGame(id);
+    g.hands[1] = [id];
+    const original = structuredClone(g);
+    const moves = targets(g, id);
+    a.deepEqual(g, original);
+    a.ok(moves.length);
+    a.ok(card.t.length <= 2);
+    if (card.t.length === 2) a.ok(card.steps);
+    a.equal(new Set(moves.map((t) => t.join(","))).size, moves.length);
+    a.deepEqual(
+      options(view(g, 1)),
+      moves.map((t) => ({ slot: 0, t })),
+    );
+    for (const t of moves) {
+      a.equal(t.length, card.t.length);
+      a.ok(t.every((i) => ids.includes(i)));
+      const first = structuredClone(g),
+        second = structuredClone(g);
+      a.ok(act(first, { slot: 0, t }));
+      a.ok(act(second, { slot: 0, t }));
+      a.deepEqual(first, second);
+      a.equal(first.b.length, 49);
+      a.equal(first.played, 1);
+      a.equal(lines(first.b).length, 0);
+      a.ok(first.win || first.b.includes(0));
+      a.deepEqual(targets(first, id), []);
+    }
+  });
+}
+test("AI finishes games with bounded legal actions", () => {
   const begin = performance.now();
   for (let l = 0; l < 3; l++) {
     const g = start(13);

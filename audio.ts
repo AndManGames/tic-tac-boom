@@ -123,7 +123,7 @@ const cues = {
 export function sound(k: keyof typeof cues | number) {
   const a =
     typeof k === "number"
-      ? [
+      ? ([
           [175, 87],
           [523, 784, 1046],
           [440, 330, 660],
@@ -136,7 +136,7 @@ export function sound(k: keyof typeof cues | number) {
           [392, 784],
           [440, 880, 440, 880],
           [147, 110, 73],
-        ][k]
+        ][k] ?? cues.select)
       : cues[k];
   // Signature sweeps and textures underneath the pitched motif.
   switch (k) {

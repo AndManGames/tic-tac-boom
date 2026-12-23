@@ -1,10 +1,10 @@
 import { cards, owner, shield, ghost, broken } from "./engine.ts";
-import { deck, emblem, example, phases, rarity } from "./deck.ts";
+import { emblem, example, phases, rarity } from "./deck.ts";
 import { impact } from "./impact.ts";
 import { blast, sound } from "./audio.ts";
 import { icon } from "./art.ts";
 export function codex(main: HTMLElement) {
-  main.innerHTML = `<section class="library"><div class="row"><h1>Card Codex</h1><button data-a="menu" class="sub">‹ Back</button></div><div class="catalog">${cards.map(([name], i) => `<button data-entry="${i}" style="--ink:${deck[i].color}">${emblem(i)}${name}</button>`).join("")}</div><article></article></section>`;
+  main.innerHTML = `<section class="library"><div class="row"><h1>Card Codex</h1><button data-a="menu" class="sub">‹ Back</button></div><div class="catalog">${cards.map(({ name, color }, i) => `<button data-entry="${i}" style="--ink:${color}">${emblem(i)}${name}</button>`).join("")}</div><article></article></section>`;
   const article = main.querySelector("article")!;
   function show(id: number) {
     main
@@ -15,8 +15,7 @@ export function codex(main: HTMLElement) {
           String(Number(btn.dataset.entry) === id),
         ),
       );
-    const [name, summary, r, p] = cards[id],
-      { color, t, rule } = deck[id],
+    const { name, summary, rarity: r, phase: p, color, t, rule } = cards[id],
       { before, after } = example(id);
     article.style.setProperty("--ink", color);
     article.innerHTML = `<div class="bio"><div class="eyebrow">${rarity[r]} / ${phases[p]}</div><h2>${name}</h2><strong>${summary}</strong><p>${rule}</p></div><div><div class="sample"></div><button class="mini replay"></button></div>`;
