@@ -18,6 +18,7 @@ const paths = [
   "M7 4v16M17 4v16",
   "M9 5l7 7-7 7",
   "M6 6l12 12M6 18 18 6",
+  "M8 11l8-5M8 13l8 5M8 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0M22 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M22 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0",
 ];
 export const icon = (i: number) =>
   `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[i]}"/></svg>`;

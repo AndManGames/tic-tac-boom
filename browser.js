@@ -172,6 +172,18 @@ try {
   }
   await page.waitForSelector(".result");
   await shot("result");
+  assert.equal(await page.locator('[data-a="invite"]').count(), 0);
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "share", {
+      value: async (data) => {
+        window.shared = data;
+      },
+    });
+  });
+  await action("share");
+  const localResult = await page.evaluate(() => window.shared);
+  assert.match(localResult.text, /Local 2P/);
+  assert.equal(localResult.url, server.resolvedUrls.local[0]);
   await action("again");
   await action("resume");
   assert.equal(await page.locator(".tile.ok").count(), 9);
@@ -195,6 +207,12 @@ try {
     await click(".tile.ok");
   }
   await page.waitForSelector(".result");
+  await action("invite");
+  const invitation = await page.evaluate(() => window.shared);
+  assert.match(
+    new URL(invitation.url).hash,
+    /^#v1\/friend\/2\/[12]\/[0-9a-f]{8}(?:\/\d+)?$/,
+  );
   await action("menu");
   await action("ai");
   await action("d0");

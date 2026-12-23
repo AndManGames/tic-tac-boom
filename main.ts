@@ -3,6 +3,20 @@ import "@fontsource/barlow-condensed/latin-800.css";
 import "@fontsource/barlow/latin-600.css";
 import "./style.css";
 import "./polish.css";
+import "./challenge.css";
+import {
+  challengeHash,
+  daily,
+  dailyBest,
+  invitation,
+  parseChallenge,
+  resultText,
+  rivals as levels,
+  startChallenge,
+  verdict,
+  type Challenge,
+} from "./challenge.ts";
+import { share } from "./share.ts";
 import {
   act,
   balance,
@@ -35,8 +49,11 @@ const $ = (s: string) => document.querySelector<HTMLElement>(s)!,
   fx = $("#fx");
 $("#sky").innerHTML = sky();
 save();
-const names = ["", "X", "O"],
-  levels = ["Easy", "Normal", "Hard"];
+const names = ["", "X", "O"];
+const newSeed = () => crypto.getRandomValues(new Uint32Array(1))[0];
+let run: Challenge | undefined;
+let aiRandom: (() => number) | undefined;
+let fixedOpening = false;
 let g = start(1),
   mode = 1,
   screen = "",
@@ -77,7 +94,46 @@ function reset(s: string) {
 }
 function menu() {
   reset("menu");
-  main.innerHTML = `<section class="home">${logo}<div class="tag">Place. Play. <em>Destroy.</em> Repeat.</div><nav>${btn("ai", "Play vs AI", "big primary", 12)}${btn("local", "Local 2P", "big pink", 13)}${btn("codex", "Card Codex", "sub collection", 2)}<div class="row">${btn("learn", "How to play", "sub", 14)}${btn("settings", "Settings", "sub", 15)}</div></nav></section>`;
+  run = undefined;
+  if (location.hash)
+    history.replaceState(null, "", location.pathname + location.search);
+  main.innerHTML = `<section class="home">${logo}<div class="tag">Place. Play. <em>Destroy.</em> Repeat.</div><nav>
+    ${btn("ai", "Play vs AI", "big primary", 12)}
+    ${btn("local", "Local 2P", "big pink", 13)}
+    ${btn("daily", "Daily Boom", "big daily", 0)}
+    <div class="row">${btn("friend", "Challenge", "sub invite", 19)}${btn("codex", "Card Codex", "sub collection", 2)}</div>
+    <div class="row">${btn("learn", "How to play", "sub", 14)}${btn("settings", "Settings", "sub", 15)}</div>
+  </nav></section>`;
+}
+const shareStatus = '<div id="share-status" role="status"></div>';
+function challengeIntro(c: Challenge) {
+  reset("challenge");
+  run = c;
+  const best = c.day && dailyBest(c.day);
+  const goal = c.target
+    ? `Your friend won in <b>${c.target} turns</b>. Can you win faster?`
+    : "Win in as few turns as possible.";
+  main.innerHTML = `<section class="brief">
+    ${title(c.day ? "Daily Boom" : "Friend challenge")}
+    <div class="mission">
+      <div class="eyebrow">${c.day ? `${c.day} · UTC` : "Same opening · Solo runs"}</div>
+      <div class="versus"><span class="p1">X · You</span> vs <span class="p2">${levels[c.level]} · O</span></div>
+      <strong>${c.starter === 1 ? "You go first" : "AI goes first"}</strong>
+      <p>${goal}</p>
+      ${best ? `<div class="record">Personal best: ${best} turns</div>` : ""}
+      <small>${c.day ? "A new match every day at 00:00 UTC." : "Send a link to race the same AI with the same starting cards. No live opponent."}</small>
+    </div>
+    ${btn("start-run", "Play challenge", "big primary", 12)}
+    ${btn("invite", "Challenge a friend", "big pink", 13)}
+    ${shareStatus}${back()}
+  </section>`;
+}
+function openLink() {
+  if (!location.hash) return menu();
+  const c = parseChallenge(location.hash);
+  if (c) return challengeIntro(c);
+  reset("challenge");
+  main.innerHTML = `<section class="brief">${title("Link unavailable")}<p>This challenge link is incomplete or uses a different game version.</p>${btn("menu", "Main menu", "big primary")}</section>`;
 }
 function difficulty() {
   reset("choose");
@@ -122,19 +178,29 @@ overlay.oninput = (e) => {
   });
   save();
 };
-function begin(m: number, again = false) {
+function begin(m: number, again = false, challenge?: Challenge) {
   reset("play");
   mode = m;
-  starter = tutorial()
-    ? 1
-    : again
-      ? starter === 1
-        ? 2
-        : 1
-      : Math.random() < 0.5
-        ? 1
-        : 2;
-  g = start(crypto.getRandomValues(new Uint32Array(1))[0], starter);
+  fixedOpening = !!challenge;
+  starter =
+    challenge?.starter ??
+    (tutorial()
+      ? 1
+      : again
+        ? starter === 1
+          ? 2
+          : 1
+        : Math.random() < 0.5
+          ? 1
+          : 2);
+  run =
+    m < 3 ? (challenge ?? { seed: newSeed(), starter, level: m }) : undefined;
+  if (run) {
+    ({ game: g, aiRandom } = startChallenge(run));
+  } else {
+    aiRandom = undefined;
+    g = start(newSeed(), starter);
+  }
   stage = 0;
   elapsed = 0;
   clock = seconds();
@@ -143,7 +209,7 @@ function begin(m: number, again = false) {
     g.b[16] = 1;
     g.hands[1] = [0, 1, 3];
   }
-  main.innerHTML = `<div class="arena"><header><b>TIC TAC <em>BOOM</em></b><span id="phase"></span>${tutorial() ? btn("menu", "Skip", "sub") : btn("pause", '<span class="sr">Pause</span>', "pause", 16)}</header><div id="hud"></div><div class="field"><div id="board"></div></div><div class="rack"><div id="steps"></div><div id="info" aria-live="polite"></div><div id="hand"></div><div id="reserve"></div></div></div>`;
+  main.innerHTML = `<div class="arena"><header><b>${run?.day ? "DAILY <em>BOOM</em>" : fixedOpening ? "CHALLENGE" : "TIC TAC <em>BOOM</em>"}</b><span id="phase"></span>${tutorial() ? btn("menu", "Skip", "sub") : btn("pause", '<span class="sr">Pause</span>', "pause", 16)}</header><div id="hud"></div><div class="field"><div id="board"></div></div><div class="rack"><div id="steps"></div><div id="info" aria-live="polite"></div><div id="hand"></div><div id="reserve"></div></div></div>`;
   if (secret()) dialog("pass");
   render();
 }
@@ -326,7 +392,26 @@ function finish() {
     main.innerHTML = `<section class="result">${title("Training complete")}<strong>THREE IN A ROW. ONE POINT.<br>THREE POINTS TO WIN.</strong><p>Play one optional card, draw its replacement, then place. The clock gives you 10 seconds, dropping to 5 in Boom Mode. Run out and you place at random.</p>${btn("ai", "Play vs AI", "big primary")}${btn("menu", "Main menu", "sub")}</section>`;
     return;
   }
-  main.innerHTML = `<section class="result p${w}"><div class="eyebrow">${loss ? "Defeat" : local() ? "Victory" : g.score[2] === 0 ? "Total domination" : "Victory"}</div><h1>${names[w]} wins!</h1><div class="final"><span class="p1">${g.score[1]}</span> : <span class="p2">${g.score[2]}</span></div><p>${mins}:${String(Math.floor(elapsed % 60)).padStart(2, "0")} &nbsp; / &nbsp; ${g.turn + 1} turns &nbsp; / &nbsp; ${g.played} cards<br>${g.score[1] + g.score[2]} lines &nbsp; / &nbsp; ${g.combos} combos</p>${btn("again", "Rematch", "big primary")}${btn("menu", "Main menu", "sub")}</section>`;
+  const turns = g.turn + 1;
+  const best = run?.day && dailyBest(run.day, loss ? undefined : turns);
+  const headline = loss
+    ? "Defeat"
+    : local()
+      ? "Victory"
+      : g.score[2] === 0
+        ? "Total domination"
+        : "Victory";
+  main.innerHTML = `<section class="result p${w}">
+    <div class="eyebrow">${run?.day ? `Daily Boom · ${run.day}` : fixedOpening ? "Friend challenge" : headline}</div>
+    <h1>${names[w]} wins!</h1><div class="final"><span class="p1">${g.score[1]}</span> : <span class="p2">${g.score[2]}</span></div>
+    ${run?.target ? `<div class="record">${verdict(run.target, !loss, turns)}</div>` : ""}
+    ${best ? `<div class="record">Personal best: ${best} turns</div>` : ""}
+    <p>${mins}:${String(Math.floor(elapsed % 60)).padStart(2, "0")} &nbsp; / &nbsp; ${turns} turns &nbsp; / &nbsp; ${g.played} cards<br>${g.score[1] + g.score[2]} lines &nbsp; / &nbsp; ${g.combos} combos</p>
+    ${btn("again", fixedOpening ? "Retry challenge" : "Rematch", "big primary")}
+    ${run ? btn("invite", "Challenge a friend", "big pink", 13) : ""}
+    <div class="row">${btn("share", "Share result", "sub invite", 19)}${btn("menu", "Main menu", "sub")}</div>
+    ${shareStatus}
+  </section>`;
   burst($("h1"), 50, "#ffb62b");
   for (const s of [".final .p1", ".final .p2"])
     burst($(s), 32, w === 1 ? "#26edff" : "#ff409e");
@@ -600,6 +685,27 @@ function input(el: HTMLElement) {
       return menu();
     case "ai":
       return difficulty();
+    case "daily":
+      return challengeIntro(daily());
+    case "friend":
+      return challengeIntro({ seed: newSeed(), level: 1, starter: 1 });
+    case "start-run":
+      if (run) begin(run.level, false, run);
+      return;
+    case "invite": {
+      if (!run) return;
+      const target =
+        screen === "result" && g.win === 1 ? g.turn + 1 : undefined;
+      const invite = { ...run, target };
+      void share(invitation(invite), challengeHash(invite));
+      return;
+    }
+    case "share":
+      void share(
+        resultText(g.score[1], g.score[2], g.turn + 1, run),
+        run?.day ? challengeHash({ ...run, target: undefined }) : "",
+      );
+      return;
     case "codex":
       reset("codex");
       return codex(main);
@@ -614,7 +720,7 @@ function input(el: HTMLElement) {
     case "learn":
       return begin(4);
     case "again":
-      return begin(mode, true);
+      return begin(mode, true, fixedOpening ? run : undefined);
     case "settings":
       return dialog("settings");
     case "back":
@@ -704,7 +810,8 @@ function loop(now: number) {
     return;
   }
   if (clock <= 3 && was !== Math.ceil(clock)) sound("warn");
-  if (cpu() && (aiDelay -= dt) <= 0) execute(choose(view(g, g.p), mode));
+  if (cpu() && (aiDelay -= dt) <= 0)
+    execute(choose(view(g, g.p), mode, aiRandom));
 }
 unlock();
 for (const event of ["pointerdown", "keydown", "touchend"])
@@ -712,5 +819,8 @@ for (const event of ["pointerdown", "keydown", "touchend"])
 music(() =>
   screen !== "play" ? 0 : modal && modal !== "pass" ? -1 : phase(g),
 );
-menu();
+openLink();
+window.addEventListener("hashchange", () => {
+  if (screen !== "play") openLink();
+});
 requestAnimationFrame(loop);
