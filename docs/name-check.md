@@ -1,6 +1,6 @@
 # Preliminary naming check · 23 December 2026
 
-**Hold the public launch under “Tic Tac Boom”.** There is already a very similar title for a game in the same niche. This matters for search, discoverability and player confusion even without a legal conflict. This is a market scan, not a legal opinion, proof of infringement or trademark clearance.
+**Decision: the owner is keeping Tic Tac Boom.** A similar title in the same niche may cause confusion in search results or recommendations. Use the publisher name AndManGames and the official game link in launch posts. This is a market scan, not a legal opinion, proof of infringement or trademark clearance.
 
 ## Strongest evidence
 
@@ -14,8 +14,4 @@ Searches of Apple’s DE, US and FR software catalogs used `tic tac boom`. A [DP
 
 [DPMA guidance](https://www.dpma.de/en/ip-search/search-for-ip-rights/search-for-trade-marks) explains that identical-word searching is not a similarity search and recommends checking other registers and non-register sources too.
 
-## Naming decision before release
-
-1. Pick a distinctive working title. **Linequake** highlights the exploding lines; **Row Riot** emphasizes the competitive play. Neither is cleared. A quick check of the first five results of Apple's US software searches for [Linequake](https://itunes.apple.com/search?term=Linequake&entity=software&country=us&limit=5) and [RowRiot](https://itunes.apple.com/search?term=RowRiot&entity=software&country=us&limit=5) did not show an exact title; this does not establish availability.
-2. Define target markets and check exact, similar-sounding and translated names, including spaces and punctuation. Check stores, search engines, domains, social handles, [DPMAregister](https://register.dpma.de/DPMAregister/marke/uebersicht), [EUIPO](https://euipo.europa.eu/eSearch/), [TMview](https://www.tmdn.org/tmview/) and [Madrid Monitor](https://www3.wipo.int/madrid/monitor/en/). Discuss relevant software, game and entertainment coverage (starting points: Nice 9, 28 and 41) with qualified trademark counsel before committing to a brand.
-3. If renaming, update the logo and UI, shared text, metadata, notices, URLs, repository and social assets together. Keep the two archived prompts and the original source tag unchanged as historical documents. Check the history and its branding with the owner before making the repository public.
+See the [branding policy](../BRANDING.md) for what contributors and forks may use.

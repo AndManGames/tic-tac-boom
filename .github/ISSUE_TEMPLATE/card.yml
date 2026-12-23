@@ -1,6 +1,7 @@
 name: Card proposal
 description: Pitch a new ability. No code needed.
 title: '[Card] '
+labels: ['cards', 'enhancement']
 body:
   - type: textarea
     id: rule

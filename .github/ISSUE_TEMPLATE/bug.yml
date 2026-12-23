@@ -1,10 +1,13 @@
 name: Bug report
 description: Report broken gameplay, visuals or audio.
 title: '[Bug] '
+labels: ['bug']
 body:
   - type: markdown
     attributes:
-      value: For vulnerabilities please follow SECURITY.md instead of opening a public issue.
+      value: |
+        This report will be public. For vulnerabilities follow [SECURITY.md](https://github.com/AndManGames/tic-tac-boom/blob/main/SECURITY.md) instead.
+        Remove private URLs, query parameters, notifications and personal information.
   - type: textarea
     id: steps
     attributes:
@@ -21,7 +24,8 @@ body:
   - type: input
     id: environment
     attributes:
-      label: Game version or URL, device, OS and browser
+      label: Game version or build, device, OS and browser
+      description: 'For Daily Boom include the challenge date. For a friend challenge, share only the game fragment starting with #v1/.'
     validations:
       required: true
   - type: textarea

@@ -1,6 +1,7 @@
 name: Feature or balance proposal
 description: Suggest a change to the player or contributor experience.
 title: '[Idea] '
+labels: ['enhancement']
 body:
   - type: textarea
     id: need
