@@ -1,8 +1,13 @@
 # The two-prompt build
 
-The starting idea was a name, **Tic Tac Boom**, and an arcade take on tic-tac-toe with special abilities. The creator describes building the first playable version with GPT-6.3 Astra in two prompts. The exact prompt texts are not included here.
+The starting idea was a name and a question: what if tic-tac-toe had special abilities? AndManGames used GPT-6.3 Astra to build the original game in two passes, with a human playtest in between. These were detailed design briefs, not two one-line instructions.
 
-The tag `original-two-prompts` preserves that source tree before the contribution tooling and card refactor. The [screenshots](images/) were saved from the original build. The [validation notes](../VALIDATION.md) distinguish simulated match length from human playtesting.
+1. [Prompt 1 — the complete game](../prompt_1.md) specifies the growing board, twelve cards, AI, visuals, music and validation. The working title was **TICK TACK BOOM**.
+2. [Prompt 2 — after the first playtest](../prompt_2.md) asks for clearer turns and scoring, the Card Codex, stronger effects, a music fix and two local multiplayer options. This brief uses **TIC TAC BOOM**.
+
+Both files are archived as supplied. They describe the original request, not the current contribution instructions or a claim that every requested detail shipped. See [the rules](../RULES.md) for what the game does today.
+
+The [original-two-prompts tag](https://github.com/AndManGames/tic-tac-boom/tree/original-two-prompts) preserves the game before the contribution tooling and card refactor. The briefs were added to the repository later, without changing that tag. The [screenshots](images/) were saved from the original build. The [validation notes](../VALIDATION.md) distinguish simulated match length from human playtesting.
 
 To inspect the original without disturbing your current branch:
 

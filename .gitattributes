@@ -2,3 +2,5 @@
 *.png binary
 *.gif binary
 *.webm binary
+# Preserve both original briefs byte-for-byte, including their line endings.
+/prompt_[12].md -text !eol whitespace=cr-at-eol
