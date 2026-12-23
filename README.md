@@ -2,6 +2,8 @@
 
 **Built in two prompts. Where would you take it next?**
 
+[![Game checks on main](https://github.com/AndManGames/tic-tac-boom/actions/workflows/game.yml/badge.svg?branch=main)](https://github.com/AndManGames/tic-tac-boom/actions/workflows/game.yml) · [Good first issues](https://github.com/AndManGames/tic-tac-boom/labels/good%20first%20issue) · [Help wanted](https://github.com/AndManGames/tic-tac-boom/labels/help%20wanted)
+
 [Original game brief](prompt_1.md) · [Post-playtest prompt](prompt_2.md) · [Original source](https://github.com/AndManGames/tic-tac-boom/tree/original-two-prompts)
 
 Think you know tic-tac-toe? Blow up the piece blocking your win, swap places with an opponent or rotate a corner of the board. Every line scores a point and explodes. First to three wins. By the time the arena reaches 7×7, you have five seconds to decide.
@@ -33,8 +35,8 @@ Open the printed URL (usually `http://localhost:5173/`). **How to play** guides 
 
 ## Get involved
 
-- **Players:** [try a five-minute playtest](docs/playtest.md) or [pitch a card](https://github.com/AndManGames/tic-tac-boom/issues/new?template=card.yml). Give it a weakness, too.
-- **Developers:** start with [CONTRIBUTING.md](CONTRIBUTING.md), [pick a first issue](https://github.com/AndManGames/tic-tac-boom/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or [build a card](docs/adding-a-card.md).
+- **Players:** [try a five-minute playtest](docs/playtest.md), [report a bug](https://github.com/AndManGames/tic-tac-boom/issues/new?template=bug.yml) or [pitch a card](https://github.com/AndManGames/tic-tac-boom/issues/new?template=card.yml). Give it a weakness, too.
+- **Developers:** [open your first PR](CONTRIBUTING.md#open-a-pull-request), [explore the code](docs/architecture.md) or [build a card](docs/adding-a-card.md).
 - **Everyone:** share playtest notes or discuss an idea in [Discussions](https://github.com/AndManGames/tic-tac-boom/discussions).
 - **Maintainers:** [name check](docs/name-check.md) · [release and rollback](docs/releasing.md) · [launch kit](docs/launch.md) · [validation report](VALIDATION.md) · [change history](CHANGELOG.md).
 

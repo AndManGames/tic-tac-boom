@@ -1,6 +1,6 @@
 # First contributions
 
-These are issue drafts, not assignments or promises. Search existing issues first. Maintainers: start with the starred tasks and use the acceptance criteria below as issue bodies. Ask for a device/browser and version with all playtest reports. Do not post identifiable player recordings.
+Start with [open beginner tasks](https://github.com/AndManGames/tic-tac-boom/labels/good%20first%20issue) and [help wanted](https://github.com/AndManGames/tic-tac-boom/labels/help%20wanted). The list below is a pool of examples, not assignments. Search existing issues and PRs first. Include device, browser and version with playtest reports. Do not post identifiable player recordings.
 
 ## No code needed
 
@@ -29,5 +29,5 @@ These are issue drafts, not assignments or promises. Search existing issues firs
 | Task | Done when |
 | --- | --- |
 | Keyboard-only turn | Document tab order from menu to one complete card turn. Propose a focus destination after each redraw and test it without a pointer. |
-| Result-sharing copy | Propose a short result for win, loss and local play. Include a plain-text fallback. Never include a hand, persistent identifier or unverified link. |
-| Friend challenge format | Describe a versioned start state, starter, AI seed and difficulty. Explain what happens on unsupported versions and after timeouts. No server required for the proposal. |
+| Sharing on a phone | Try sharing a win, cancelling and copying manually. Report the browser, which path worked and anything unexpected. Do not upload private messages. |
+| Friend challenge clarity | Ask a friend to open a winning invitation. Before they start, ask which score they think they need to beat and whether they expect a live opponent. Report misunderstandings without identifying them. |

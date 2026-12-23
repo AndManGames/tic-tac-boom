@@ -1,0 +1,30 @@
+name: Playtest feedback
+description: Tell us where you got stuck or what made you want another round. No code needed.
+title: '[Playtest] '
+labels: ['playtest', 'no code']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Already testing a [listed task](https://github.com/AndManGames/tic-tac-boom/labels/playtest)? Comment there instead.
+        Otherwise try a [five-minute playtest](https://github.com/AndManGames/tic-tac-boom/blob/main/docs/playtest.md).
+        Please leave out names, private messages, recordings and personal links.
+  - type: input
+    id: setup
+    attributes:
+      label: Device, browser and game mode
+      placeholder: Android phone, Chrome, portrait, Daily Boom
+    validations:
+      required: true
+  - type: textarea
+    id: moment
+    attributes:
+      label: What was the first moment that surprised or confused you?
+      description: What did you try? What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: next
+    attributes:
+      label: What did you do next, and why?
+      placeholder: Did you finish, try again, share a challenge or leave?

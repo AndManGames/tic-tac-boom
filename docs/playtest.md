@@ -7,7 +7,7 @@ Use a phone if possible. No signup, recording or personal information needed. If
 3. Let the player choose what to do on the results screen. Did they volunteer a rematch? If not, ask why. Don't suggest the button beforehand.
 4. Open Card Codex. Try one unfamiliar ability. Ask the player to predict its effect before pressing **Try card**.
 
-Copy this into feedback. Include a screenshot only if it contains no private data.
+Comment on the [matching playtest issue](https://github.com/AndManGames/tic-tac-boom/labels/playtest) or [send new feedback](https://github.com/AndManGames/tic-tac-boom/issues/new?template=playtest.yml). Use these prompts if helpful. Include a screenshot only if it contains no private data.
 
 ```text
 Version / device / browser:

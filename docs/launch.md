@@ -1,6 +1,6 @@
-# Launch kit · private rehearsal
+# Tic Tac Boom launch kit
 
-**Hold public distribution until the [name decision](name-check.md).** The current art, copy, clip and repository links use the working title. The game itself is the landing page: no signup, marketing interstitial or tracking script. No posts are scheduled.
+Use **Tic Tac Boom by AndManGames** and link to the official browser game so players can distinguish it from similarly named games. The game itself is the landing page: no signup, marketing interstitial or tracking script. No posts are scheduled.
 
 ## Assets and links
 
@@ -11,7 +11,7 @@
 | [Training GIF](images/first-boom.gif) and [still](images/target.png) | Show the original two-prompt build and explain what changed later. |
 | [Original briefs](origin.md) | Context for developer posts: two detailed prompts, one manual playtest between them, subsequent engineering in Git. |
 
-After a rename, update the UI, metadata and captions first. With Node 24, dependencies and Playwright Chromium installed, run `npm run launch:media` to regenerate the JPG and WebM locally. Inspect the clip and rebuild with `npm run build`. GitHub Actions uses the repository's project URL for `og:image`; set the correct absolute URL in `scripts/finish-build.js` if switching domains. Check the image on the actual site before sharing. Leave the historical prompts untouched.
+With Node 24, dependencies and Playwright Chromium installed, run `npm run launch:media` to regenerate the JPG and WebM locally. Inspect the clip and rebuild with `npm run build`. GitHub Actions uses the repository's project URL for `og:image`; set the correct absolute URL in `scripts/finish-build.js` if switching domains. Check the image on the actual site before sharing. Leave the historical prompts untouched.
 
 Replace `[Play]` with the verified live URL and `[Challenge]` with a real winning invitation from the released game. Never use a local URL, an artifact URL or an invented result. Share the dated challenge itself, not just the homepage. Test the final link in a second browser profile.
 

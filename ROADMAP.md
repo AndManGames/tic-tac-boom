@@ -9,8 +9,8 @@ Priorities, not release promises. The stable game should stay playable without a
 - [x] Prepare CI and a manual release path. Test changes locally against 2,400 seeded matches.
 - [x] Add the MIT code license, separate branding terms and both original prompts.
 - [x] Verify CI, preview downloads and release packaging without publishing.
-- [x] Run a preliminary [naming check](docs/name-check.md). **Public launch on hold:** the same niche already has a near-identically titled game.
-- [ ] Decide on a cleared name, review asset rights and enforce [GitHub safeguards](docs/releasing.md) as soon as the plan permits.
+- [x] Review the [naming search](docs/name-check.md) and retain **Tic Tac Boom** by owner decision.
+- [ ] Review asset rights and enforce [GitHub safeguards](docs/releasing.md) as soon as the plan permits.
 - [ ] Run [five first-time playtests](docs/playtest.md) including real phone browsers. Resolve recurring blockers before promotion.
 
 ## At launch
