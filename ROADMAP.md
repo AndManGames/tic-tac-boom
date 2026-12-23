@@ -7,9 +7,14 @@ Priorities, not release promises. The stable game should stay playable without a
 - [x] Archive the original game and screenshots.
 - [x] Make a card draft, its test and its registration independent of engine edits.
 - [x] Prepare CI and a manual release path. Test changes locally against 2,400 seeded matches.
-- [ ] Select a license, check naming and asset rights, and configure the [GitHub safeguards](docs/releasing.md).
-- [ ] Verify CI, preview downloads, deployment and rollback in the hosted repository.
+- [x] Add the MIT code license, separate branding terms and both original prompts.
+- [ ] Check naming and asset rights; enforce [GitHub safeguards](docs/releasing.md) as soon as the plan permits.
+- [ ] Verify CI, preview downloads and release packaging without publishing.
 - [ ] Run [five first-time playtests](docs/playtest.md) including real phone browsers. Resolve recurring blockers before promotion.
+
+## At launch
+
+- [ ] With owner approval, make the repository public, confirm branch protection, then enable Pages. Verify deployment and rollback separately.
 
 ## First experiments
 

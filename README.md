@@ -2,6 +2,8 @@
 
 **Built in two prompts. Where would you take it next?**
 
+[Original game brief](prompt_1.md) · [Post-playtest prompt](prompt_2.md) · [Original source](https://github.com/AndManGames/tic-tac-boom/tree/original-two-prompts)
+
 Think you know tic-tac-toe? Blow up the piece blocking your win, swap places with an opponent or rotate a corner of the board. Every line scores a point and explodes. First to three wins. By the time the arena reaches 7×7, you have five seconds to decide.
 
 <p align="center">
@@ -25,8 +27,9 @@ Open the printed URL (usually `http://localhost:5173/`). **How to play** guides 
 
 ## Get involved
 
-- **Players:** [try a five-minute playtest](docs/playtest.md) or pitch a card. Give it a weakness, too.
-- **Developers:** start with [CONTRIBUTING.md](CONTRIBUTING.md), the [starter tasks](docs/starter-tasks.md) or [build a card](docs/adding-a-card.md).
+- **Players:** [try a five-minute playtest](docs/playtest.md) or [pitch a card](https://github.com/AndManGames/tic-tac-boom/issues/new?template=card.yml). Give it a weakness, too.
+- **Developers:** start with [CONTRIBUTING.md](CONTRIBUTING.md), [pick a first issue](https://github.com/AndManGames/tic-tac-boom/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or [build a card](docs/adding-a-card.md).
+- **Everyone:** share playtest notes or discuss an idea in [Discussions](https://github.com/AndManGames/tic-tac-boom/discussions).
 - **Maintainers:** [release and rollback](docs/releasing.md) · [launch kit](docs/launch.md) · [validation report](VALIDATION.md) · [change history](CHANGELOG.md).
 
 ### Run the checks
@@ -41,6 +44,6 @@ npm run check                         # full checks, including 2,400 games and C
 
 Installation and browser download require network access. The browser checks serve the production build on loopback and write screenshots to `shots/`. See the [architecture map](docs/architecture.md) for what each check covers.
 
-## Project status and rights
+## License
 
-Pre-release. No project license has been selected yet. This is **not yet an open-source release**. Please wait for the license before submitting code or redistributing the game. Bundled Barlow, Barlow Condensed and Orbitron fonts retain their [own licenses](public/licenses/).
+Code and documentation: [MIT](LICENSE). The project name and official logo are covered separately by the [branding policy](BRANDING.md). Barlow, Barlow Condensed and Orbitron retain their [font licenses](public/licenses/).
