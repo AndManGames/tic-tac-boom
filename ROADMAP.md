@@ -14,7 +14,7 @@ Priorities, not release promises. The stable game should stay playable without a
 
 ## At launch
 
-- [ ] Deploy the first release to Pages and test the public URL.
+- [x] Deploy [v1.0.0](https://github.com/AndManGames/tic-tac-boom/releases/tag/v1.0.0) to Pages and test the [public game](https://andmangames.github.io/tic-tac-boom/).
 - [ ] Run [five first-time playtests](docs/playtest.md) including real phone browsers. Resolve recurring blockers before promotion.
 - [ ] Rehearse a rollback when a previous stable version exists.
 
