@@ -5,16 +5,17 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build --base=./ && node scripts/build-notices.js",
+    "build": "tsc --noEmit && vite build --base=./ && node scripts/finish-build.js",
+    "launch:media": "npm run build && node scripts/launch-media.js",
     "preview": "vite preview",
-    "test": "node --test tests.ts \"cards/**/*.test.ts\"",
+    "test": "node --test tests.ts challenge.test.ts \"cards/**/*.test.ts\"",
     "create:card": "node scripts/create-card.js",
     "format:check": "prettier --check \"**/*.{ts,js,css,html}\"",
     "balance:check": "node scripts/balance.js",
     "balance:update": "node scripts/balance.js --update",
     "check": "npm run format:check && npm test && npm run build && npm run balance:check && npm run browser",
     "sim": "node sim.ts",
-    "browser": "node browser.js && node music-check.js"
+    "browser": "node browser.js && node music-check.js && node challenge-check.js"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

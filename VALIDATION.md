@@ -1,5 +1,11 @@
 # Validation and balance report
 
+## Daily Boom, friend challenges and sharing
+
+- Local Node 24: `npm run check` passed including **46 tests**, strict build, an unchanged 2,400-match simulation report, production Chromium and audio checks. `challenge.test.ts` exercises version and date parsing, starter and difficulty combinations, seed extremes, timeout reproducibility and score messages.
+- `challenge-check.js` loads the production build at `/tic-tac-boom/`. A fixed UTC date and real actions replay a 3–2 win on turn 15. It verifies the first hand, retry, win target, best after reload, day change, invalid link, removal of query parameters, re-opened friend deal and the sharing fallbacks. `browser.js` also checks that local play shares no challenge and a Hard game generates a Hard link. Share sheet and clipboard calls use test doubles, not real recipients or an OS-level device test.
+- Checked the mobile menu and challenge screens at 320×568, 390×844, 568×320 and desktop sizes. Inspected the link image and sampled the vertical video at the opening, scoring and final frames. No public site, real-device sharing, social crawler, trademark clearance or player-retention results are implied.
+
 ## Contribution tooling verification
 
 - Local Windows, Node 24.22.2: `npm run check` passed including formatting, **41 tests**, strict TypeScript, production build, a full balance comparison and Chromium gameplay and audio checks. The archived original passed its 29 tests, build and browser checks. Both runs of `node sim.ts` produced the same 2,400-match report as the committed `simulation.json`.
