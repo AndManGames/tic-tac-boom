@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
           fetch-depth: 0
@@ -39,7 +39,7 @@ jobs:
           git merge-base --is-ancestor "$commit" "$GITHUB_SHA"
           git checkout --detach "$commit"
           echo "Testing $TAG at $commit" >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
@@ -48,7 +48,7 @@ jobs:
       - run: npm run check
       - name: Screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: screenshots
           path: shots/*.png
@@ -56,7 +56,7 @@ jobs:
           retention-days: 7
       - name: Downloadable preview (not deployed)
         if: github.event_name == 'pull_request'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: game-preview
           path: dist/
@@ -64,7 +64,7 @@ jobs:
           retention-days: 7
       - name: Package verified build for Pages or rehearsal
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
@@ -88,4 +88,4 @@ jobs:
     steps:
       - name: Deploy verified artifact only
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
