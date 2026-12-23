@@ -1,10 +1,11 @@
 {
   "name": "tic-tac-boom",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build --base=./",
+    "build": "tsc --noEmit && vite build --base=./ && node scripts/build-notices.js",
     "preview": "vite preview",
     "test": "node --test tests.ts \"cards/**/*.test.ts\"",
     "create:card": "node scripts/create-card.js",

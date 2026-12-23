@@ -14,7 +14,7 @@ Use only after licensing, a live URL and a tested public repository are in place
 
 > I gave GPT-6.3 Astra two prompts to turn tic-tac-toe into an arcade game. I saved that first version, then built a way to add abilities without editing the engine. Each change runs through 2,400 seeded matches so we can see what changed before it goes live.
 >
-> [Play] · [Original source] · [Build a card]
+> [Play] · [Original source](https://github.com/AndManGames/tic-tac-boom/tree/original-two-prompts) · [Both prompts](https://github.com/AndManGames/tic-tac-boom/blob/main/docs/origin.md) · [Build a card](https://github.com/AndManGames/tic-tac-boom/blob/main/docs/adding-a-card.md)
 >
 > I'm looking for one new ability with interesting counterplay. What would you try?
 

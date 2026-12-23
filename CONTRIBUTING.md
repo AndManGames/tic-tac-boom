@@ -1,6 +1,6 @@
 # Contributing to Tic Tac Boom
 
-**Pre-launch:** code submissions are on hold until the maintainer selects a project license. The process below describes how to prepare a change. Feedback and playtest notes are welcome.
+Code and documentation contributions are accepted under the [MIT license](LICENSE). By submitting them you agree to those terms. The [branding policy](BRANDING.md) covers the official logo and project identity. Please discuss proposed changes to either with the maintainer first.
 
 ## Pick one change
 
