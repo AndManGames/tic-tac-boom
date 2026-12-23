@@ -17,6 +17,14 @@
 
 The board always has 49 positions, indexed row-major on a 7×7 grid. The center is 24, including when only 3×3 is visible. `0` is playable, `voidTile` is unbuilt, `broken` is rubble and values below `-3` represent temporary ice. Positive values pack owner, shield and ghost lifetime. Use `owner` and named constants rather than treating every positive number as a player ID.
 
+## Reproducible solo challenges
+
+`challenge.ts` uses a versioned fragment, so a static host needs no rewrites. `#v1/friend/1/2/01234567/18` specifies difficulty 1 (Normal), starter 2 (O), an eight-digit hex seed and an optional win target of 18 total turns. `#v1/daily/2026-12-22/15` derives the seed from a UTC day; X always starts against Normal. Invalid links show a recovery screen. Opening a link never starts the timer before the player chooses Play.
+
+A run has separate deterministic streams for AI choices and the engine's draws/timeouts. Only the original setup, not the mutable engine seed, is shared. Particles, animation and audio must not consume those streams. The win target never affects decisions. Bump the link version and update the browser fixture whenever draw order, AI, rules or timeout behavior changes. Do not silently reinterpret old links. Timing itself is not recorded: a different timeout is a different move.
+
+`share.ts` sends only an explicit user action to Web Share or clipboard and offers manual copying on failure. Incoming query strings and fragments are not forwarded. A challenge seed makes the initial hands reproducible; it is not secret. Local hotseat scores never include a seed. One daily best per ruleset lives in browser storage, with no identity, match history or verification service.
+
 ## What the checks prove
 
 `npm run check` stops at the first failing step: Prettier, Node tests, strict TypeScript and production build, seeded report comparison, then production Chromium flows and music scheduling. CI runs on Linux; local results alone do not verify GitHub settings. Mobile-sized Chromium is not a real phone. Oscillator activity is not a listening test. A matching report does not prove perfect balance; see [validation](../VALIDATION.md) and [playtesting](playtest.md).

@@ -25,12 +25,18 @@ npm run dev
 
 Open the printed URL (usually `http://localhost:5173/`). **How to play** guides you through your first point. **Card Codex** lets you try each ability. In **Local 2P**, choose open hands or pass the device between turns. Escape cancels targeting or pauses a match. Settings persist locally; matches do not survive a reload.
 
+## Race a friend
+
+- **Daily Boom** gives everyone the same Normal AI match until 00:00 UTC. Win in fewer turns and improve your device's daily best.
+- **Challenge** creates a solo race to send to a friend. After an AI game, **Challenge a friend** reproduces the opening and adds your winning turn count as the target. No matchmaking or account required.
+- **Share result** uses the device share sheet, clipboard or selectable text. Both players need access to the same hosted build; a `localhost` link is local to the recipient's device. [Rules and privacy](RULES.md#daily-boom-and-friend-challenges)
+
 ## Get involved
 
 - **Players:** [try a five-minute playtest](docs/playtest.md) or [pitch a card](https://github.com/AndManGames/tic-tac-boom/issues/new?template=card.yml). Give it a weakness, too.
 - **Developers:** start with [CONTRIBUTING.md](CONTRIBUTING.md), [pick a first issue](https://github.com/AndManGames/tic-tac-boom/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or [build a card](docs/adding-a-card.md).
 - **Everyone:** share playtest notes or discuss an idea in [Discussions](https://github.com/AndManGames/tic-tac-boom/discussions).
-- **Maintainers:** [release and rollback](docs/releasing.md) · [launch kit](docs/launch.md) · [validation report](VALIDATION.md) · [change history](CHANGELOG.md).
+- **Maintainers:** [name check](docs/name-check.md) · [release and rollback](docs/releasing.md) · [launch kit](docs/launch.md) · [validation report](VALIDATION.md) · [change history](CHANGELOG.md).
 
 ### Run the checks
 
