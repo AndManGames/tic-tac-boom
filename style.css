@@ -471,6 +471,10 @@ header {
   min-height: 0;
   font: 900 calc(18cqw / var(--n)) var(--tech);
 }
+/* Keep grid hitboxes fixed: lifting a button can toggle hover at its edge. */
+#board .tile {
+  translate: none;
+}
 .tile.ok:hover,
 .target .ok,
 .chosen,

@@ -100,7 +100,17 @@ try {
   await resize(1280, 800);
   await action("local");
   await action("shared");
+  // A 2px hover lift used to move the bottom edge out from under the pointer.
+  const corner = page.locator('[data-i="16"].ok');
+  await corner.waitFor();
+  const bounds = await corner.boundingBox();
+  await page.mouse.move(
+    bounds.x + bounds.width / 2,
+    bounds.y + bounds.height - 1,
+  );
   await shot("shared");
+  assert.deepEqual(await corner.boundingBox(), bounds, "Tile moved on hover");
+  assert(await corner.evaluate((el) => el.matches(":hover")));
   for (const [w, h] of [
     [320, 568],
     [667, 375],
