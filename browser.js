@@ -26,7 +26,49 @@ const click = (s) => page.locator(s).first().click(),
   },
   resize = (width, height) => page.setViewportSize({ width, height });
 try {
-  await page.goto(server.resolvedUrls.local[0]);
+  const base = server.resolvedUrls.local[0];
+  const profile = await browser.newPage({
+    hasTouch: true,
+    reducedMotion: "reduce",
+    viewport: { width: 320, height: 568 },
+  });
+  const requests = [];
+  profile.on("request", (r) => requests.push(r.url()));
+  await profile.goto(new URL("links/", base).href);
+  await profile.evaluate(() => document.fonts.ready);
+  assert.equal(await profile.locator("script").count(), 0);
+  assert.ok(requests.every((url) => url.startsWith(base)));
+  assert.ok(
+    await profile.getByRole("img", { name: "Tic Tac Boom" }).isVisible(),
+  );
+  const repo = "https://github.com/AndManGames/tic-tac-boom";
+  assert.deepEqual(
+    await profile.locator("a").evaluateAll((links) => links.map((a) => a.href)),
+    [base, repo, `${repo}/discussions/7`, `${repo}/blob/main/docs/origin.md`],
+  );
+  for (const [width, height] of [
+    [320, 568],
+    [390, 844],
+    [844, 390],
+    [1366, 800],
+  ]) {
+    await profile.setViewportSize({ width, height });
+    assert.ok(
+      await profile.evaluate(
+        () =>
+          document.documentElement.scrollWidth <= innerWidth &&
+          [...document.querySelectorAll("nav a")].every(
+            (a) => a.offsetHeight >= 44,
+          ),
+      ),
+    );
+    if (width === 390)
+      await profile.screenshot({ path: "shots/profile.png", fullPage: true });
+  }
+  await profile.locator("a.play").tap();
+  await profile.locator('[data-a="learn"]').first().waitFor({ timeout: 6000 });
+  await profile.close();
+  await page.goto(base);
   await page.evaluate(() => document.fonts.ready);
   await shot("menu");
   await action("codex");
