@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.1 — 2026-12-26
+
+- Added a mobile-friendly [profile page](https://andmangames.github.io/tic-tac-boom/links/) with links to the game, source code, card discussion and original prompts. The page works without JavaScript and uses locally hosted fonts.
+- Added browser checks for the profile page and for cancelling Boom targeting with Escape in training (thanks to @controller-plus in #17).
+- No changes to gameplay, balance or existing challenge links.
+
 ## v1.0.0 — 2026-12-23
 
 First public release. Play against three AI levels, pass one device between two players or try all twelve abilities in the Card Codex. Score three points to win as the board grows from 3×3 to 7×7.

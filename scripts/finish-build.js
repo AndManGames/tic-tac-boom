@@ -11,9 +11,11 @@ const project = process.env.GITHUB_REPOSITORY;
 if (project && /^[A-Za-z0-9-]+\/[A-Za-z0-9_.-]+$/.test(project)) {
   const [owner, repo] = project.split("/");
   const image = `https://${owner.toLowerCase()}.github.io/${repo}/social.jpg`;
-  const html = readFileSync("dist/index.html", "utf8");
-  writeFileSync(
-    "dist/index.html",
-    html.replace('content="./social.jpg"', `content="${image}"`),
-  );
+  for (const file of ["dist/index.html", "dist/links/index.html"]) {
+    const html = readFileSync(file, "utf8");
+    writeFileSync(
+      file,
+      html.replace(/content="\.{1,2}\/social\.jpg"/, `content="${image}"`),
+    );
+  }
 }
