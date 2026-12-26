@@ -66,10 +66,21 @@ try {
     "0",
   ]);
   await tile(17);
-  await click('[data-card="0"]');
+  const boom = page.locator('[data-card="0"]', { hasText: "Boom" }),
+    cancel = page.locator('[data-a="cancel"]');
+  await boom.click();
   await shot("target");
-  await action("cancel");
-  await click('[data-card="0"]');
+  await cancel.click();
+  assert(await cancel.isHidden());
+  await boom.click();
+  assert(await cancel.isVisible());
+  await page.keyboard.press("Escape");
+  assert(await page.getByRole("dialog").isHidden());
+  assert(await cancel.isHidden());
+  assert(await page.locator('[data-i="18"]').isDisabled());
+  assert(await boom.isVisible());
+  await boom.click();
+  assert(await cancel.isVisible());
   await tile(18);
   await page.waitForSelector('#info:text("gap")');
   assert.equal(await page.locator(".card.draw").count(), 1);
