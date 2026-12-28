@@ -2,6 +2,22 @@
 
 Make **three in a row** horizontally, vertically or diagonally. Each maximal line of three or more scores **one point** and its pieces explode. Crossing directions score independently; their shared piece disappears once. Tiles survive. First to **three points** wins.
 
+**Example: one move, two points.** Only the center 3×3 is shown. X places at `*`, completing the middle row and the middle column at once.
+
+```text
+Before
+O X O
+X * X
+O X O
+
+After
+O . O
+. . .
+O . O
+```
+
+X scores **two points**, one for each line. The lines share the center piece, so only **five** pieces explode, not six. The emptied tiles (`.`) stay in play.
+
 In regular games the starter is random, alternating on rematch. Challenge retries repeat the original opening instead. On your turn you may play **one card before placing**. Tap a card for targets or an explanation. Gold marks legal targets. Cancel before the last target to keep the card. Committing resolves the card, draws a replacement and checks lines; you must then place on an empty live tile unless the match ended. Each placement resolves separately. A white dash marks a recent placement.
 
 Both players score from the same snapshot. If both reach three, the higher score wins. Tied at or above three? **Sudden death**: keep playing until a resolution leaves someone ahead.
